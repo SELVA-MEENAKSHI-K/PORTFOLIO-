@@ -214,7 +214,7 @@ h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.1; font-weight: 700
 .job-note { margin-top: 1.1rem; font-weight: 600; }
 
 /* ── Projects ── */
-.proj-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.proj-grid { display: grid; grid-template-columns: 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .proj-lead {
   background: #fff; border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--indigo);
   padding: clamp(1.5rem, 3.5vw, 2.5rem);
@@ -223,6 +223,42 @@ h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.1; font-weight: 700
 .proj-role { font-weight: 700; margin: .75rem 0 1rem; color: var(--indigo); }
 .proj-side > article { --bw: 3px; --bc: var(--ink); padding: 1.1rem 0 2.2rem; }
 .proj-side > article:last-child { padding-bottom: 0; }
+.proj-more-h { margin: clamp(3rem,7vw,5rem) 0 1.75rem; font-size: clamp(1.6rem,3vw,2.3rem); }
+.proj-more { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.75rem,3.5vw,2.75rem); counter-reset: pm; }
+.proj-more > article {
+  --band: var(--turmeric); --bandfg: var(--ink); --sh: var(--ink);
+  counter-increment: pm; display: flex; flex-direction: column;
+  background: #fff; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--sh);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.proj-more > article:nth-child(4n+2) { --band: var(--teal);   --bandfg: var(--jasmine); --sh: var(--teal); }
+.proj-more > article:nth-child(4n+3) { --band: var(--kavi);   --bandfg: var(--jasmine); --sh: var(--kavi); }
+.proj-more > article:nth-child(4n+4) { --band: var(--indigo); --bandfg: var(--jasmine); --sh: var(--indigo); }
+.proj-more > article:nth-child(4n+1) { --sh: var(--indigo); }
+.proj-more > article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.proj-more > article:hover { transform: translate(-4px, -4px); box-shadow: 12px 12px 0 var(--sh); }
+.proj-more .proj-when {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0;
+  padding: .6rem 1.1rem; background: var(--band); color: var(--bandfg);
+  border-bottom: 3px solid var(--ink); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+}
+.proj-more .proj-when::after {
+  content: counter(pm, decimal-leading-zero); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800;
+  font-size: 1.7rem; line-height: 1; letter-spacing: 0;
+}
+.proj-more h3 { margin: 1.25rem 1.4rem 0; font-size: clamp(1.4rem,2.2vw,1.8rem); }
+.proj-more > article > p:not(.proj-when):not(.proj-links) { margin: .7rem 1.4rem 0; }
+.proj-more .tags { margin: 1rem 1.4rem 0; }
+.proj-links { display: flex; gap: .75rem; flex-wrap: wrap; margin: auto 0 0; padding: 1.25rem 1.4rem 1.4rem; font-weight: 700; }
+.proj-more > article > .tags + :not(.proj-links) { margin-bottom: 1.4rem; }
+.proj-more > article > .tags:last-child { margin-bottom: 1.4rem; }
+.proj-links a {
+  color: var(--ink); background: var(--turmeric); border: 2px solid var(--ink); padding: .35rem .9rem;
+  text-decoration: none; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.proj-links a:nth-child(2) { background: #fff; }
+.proj-links a:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); background: var(--kavi); color: var(--jasmine); }
+@media (max-width: 900px) { .proj-more { grid-template-columns: 1fr; } }
 .proj-when { font-weight: 600; font-size: .95rem; margin-bottom: .3rem; }
 .proj-side p { margin-top: .7rem; }
 
@@ -477,10 +513,12 @@ h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.1; font-weight: 700
 }
 .anim [data-r="key"] { transform: translateY(46px); }
 .anim .proj-lead[data-r] { box-shadow: 0 0 0 var(--indigo); }
+.anim .proj-more > article[data-r] { box-shadow: 0 0 0 var(--sh); }
 
 .anim [data-r].in { opacity: 1; transform: none; }
 .anim [data-r="wipe"].in > .wi { clip-path: inset(-12% -3% -12% -3%); transform: none; }
 .anim .proj-lead[data-r].in { box-shadow: 10px 10px 0 var(--indigo); }
+.anim .proj-more > article[data-r].in { box-shadow: 8px 8px 0 var(--sh); }
 
 /* rules draw from the left */
 .anim [data-r="rule"]::before, .anim [data-r="ruleup"]::before {
@@ -661,21 +699,59 @@ h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.1; font-weight: 700
         </ul>
         <ul class="tags"><li>React</li><li>Python</li><li>Flask</li><li>Tailwind CSS</li></ul>
       </article>
-
-      <div class="proj-side">
+    </div>
+    <h3 class="proj-more-h">More projects</h3>
+    <div class="proj-more">
         <article>
-          <p class="proj-when">Aug 2025 to present</p>
-          <h3>Clothing Brand Website</h3>
-          <p>Designed and developed a responsive clothing brand website using HTML, CSS, and Bootstrap, implementing grid systems, responsive layouts, and UI components. (Arivu Executions)</p>
-          <ul class="tags"><li>React</li><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul>
+          <p class="proj-when">Full stack</p>
+          <h3>Madurai EventSphere</h3>
+          <p>Local event discovery platform for students, founders and organizers: hackathons, workshops and meetups in Madurai with search, filters, calendar and map views, bookmarks, and an organizer dashboard with draft-first publishing and role-based access (student and organizer roles enforced on routes and API). Backed by Supabase Postgres with Row Level Security and JWT-checked Express routes, with property-based tests using Vitest and fast-check.</p>
+          <ul class="tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Node.js</li><li>Express</li><li>Supabase</li><li>Leaflet</li><li>Vitest</li></ul>
+          <p class="proj-links"><a href="https://frontendmadurai-eventsphere.vercel.app/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/SELVA-MEENAKSHI-K/frontendmadurai-eventsphere" target="_blank" rel="noopener">GitHub ↗</a></p>
         </article>
         <article>
-          <p class="proj-when">Aug to Sep 2025</p>
-          <h3>Basic Web Development Suite</h3>
-          <p>A comprehensive collection of front-end projects showcasing skills in modern web technologies, from interactive React components to server-side PHP integrations.</p>
-          <ul class="tags"><li>React</li><li>Node.js</li><li>PHP</li><li>Java</li><li>C</li></ul>
+          <p class="proj-when">AI · Full stack</p>
+          <h3>Study Master – AI Study Buddy</h3>
+          <p>Learning companion for college students studying programming and CS: concept explanations in Beginner, Exam prep and Practical modes, AI-generated quizzes and charts, code explainer, notes simplifier and a curated resource finder. Firebase sign-in, deployed on Vercel.</p>
+          <ul class="tags"><li>React</li><li>Vite</li><li>FastAPI</li><li>Python</li><li>Firebase</li><li>Amazon Bedrock</li></ul>
+          <p class="proj-links"><a href="https://ai-study-buddy-lovat-delta.vercel.app/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/SELVA-MEENAKSHI-K/study-master" target="_blank" rel="noopener">GitHub ↗</a></p>
         </article>
-      </div>
+        <article>
+          <p class="proj-when">AI · Web</p>
+          <h3>ElectraAI</h3>
+          <p>Smart election learning platform that explains voter registration, EVM, NOTA and the election process through AI chat, quizzes and an animated SVG globe, with dark/light mode.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Gemini</li></ul>
+          <p class="proj-links"><a href="https://electraai-three.vercel.app" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/SELVA-MEENAKSHI-K/ElectraAI" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article>
+        <article>
+          <p class="proj-when">AI · Node.js</p>
+          <h3>SmartCampus AI Agent</h3>
+          <p>AI-powered college assistant for academics and schedules.</p>
+          <ul class="tags"><li>Node.js</li><li>Claude AI</li><li>HTML/CSS</li></ul>
+          
+        </article>
+        <article>
+          <p class="proj-when">Real-time</p>
+          <h3>StadiumSync</h3>
+          <p>Smart stadium management with crowd simulation and safety monitoring, giving real-time insights and intelligent assistance.</p>
+          <ul class="tags"><li>JavaScript</li><li>Node.js</li></ul>
+          <p class="proj-links"><a href="https://github.com/SELVA-MEENAKSHI-K/StadiumSync" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article>
+        <article>
+          <p class="proj-when">Gamified</p>
+          <h3>EcoPulse</h3>
+          <p>Environmental awareness app with gamification (XP, badges, streaks) in a retro 8-bit UI.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <p class="proj-links"><a href="https://github.com/SELVA-MEENAKSHI-K/Ecopulse2.0" target="_blank" rel="noopener">GitHub ↗</a></p>
+          
+        </article>
+        <article>
+          <p class="proj-when">Full stack</p>
+          <h3>EduBridge</h3>
+          <p>Bilingual (Tamil/English) student platform that aggregates educational creators and opportunities.</p>
+          <ul class="tags"><li>Full Stack</li></ul>
+          
+        </article>
     </div>
   </div>
 </section>
@@ -981,8 +1057,9 @@ h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.1; font-weight: 700
     ['.job h3, .job-co, .job .bullets li, .job-note', 'up'],
     ['.job .tags li', 'pop'],
     ['.proj-lead', 'card'],
-    ['.proj-lead h3, .proj-role, .proj-lead .bullets li', 'up'],
-    ['.proj-lead .tags li, .proj-side .tags li', 'pop'],
+    ['.proj-lead h3, .proj-role, .proj-lead .bullets li, .proj-more-h', 'up'],
+    ['.proj-lead .tags li, .proj-more .tags li', 'pop'],
+    ['.proj-more > article', 'card'],
     ['.proj-side > article', 'ruleup'],
     ['.key', 'key'],
     ['.skill-cols > div', 'up'],
